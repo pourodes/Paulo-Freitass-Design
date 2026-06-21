@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo Freitas — Design Gráfico, Identidade Visual & Motion | Caruaru, PE</title>
+<meta name="description" content="Paulo Freitas — designer multidisciplinar em Caruaru, Pernambuco. Design gráfico, identidade visual, motion e desenvolvimento web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0D;
+    --surface:#151519;
+    --surface-2:#1C1C22;
+    --ink:#F5F5F2;
+    --muted:#8C8F9A;
+    --green:#3CFF8E;
+    --pink:#FF2E97;
+    --border:#2A2B33;
+    --display:'Space Grotesk', sans-serif;
+    --body-font:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+    --container:1180px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body-font);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; margin:0; padding:0; }
+  section{ padding:52px 24px; }
+  .wrap{ max-width:var(--container); margin:0 auto; }
+  ::selection{ background:var(--pink); color:#0A0A0D; }
+  :focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
+
+  /* ===== SCROLL PROGRESS BAR ===== */
+  .progress-bar{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--green), var(--pink));
+    z-index:200;
+    box-shadow:0 0 12px rgba(60,255,142,.5);
+  }
+
+  /* ===== BACKGROUND GLOW BLOBS ===== */
+  .bg-glow{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .bg-glow span{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.16; }
+  .bg-glow .blob-1{ width:420px; height:420px; background:var(--green); top:-140px; left:-90px; animation:drift1 16s ease-in-out infinite alternate; }
+  .bg-glow .blob-2{ width:380px; height:380px; background:var(--pink); top:220px; right:-110px; animation:drift2 19s ease-in-out infinite alternate; }
+  .bg-glow .blob-3{ width:320px; height:320px; background:var(--green); bottom:-110px; left:32%; animation:drift1 22s ease-in-out infinite alternate; }
+  @keyframes drift1{ from{ transform:translate(0,0); } to{ transform:translate(46px,32px); } }
+  @keyframes drift2{ from{ transform:translate(0,0); } to{ transform:translate(-34px,42px); } }
+
+  /* ===== REVEAL ON SCROLL ===== */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ===== HERO LOAD-IN ===== */
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+  .hero .eyebrow, .hero h1 .line1, .hero-sub, .hero-actions{
+    opacity:0; animation:fadeUp .7s ease forwards;
+  }
+  .hero .eyebrow{ animation-delay:.05s; }
+  .hero h1 .line1{ animation-delay:.15s; }
+  .hero-sub{ animation-delay:.42s; }
+  .hero-actions{ animation-delay:.55s; }
+
+  /* ===== NEON PULSE ===== */
+  @keyframes neonPulse{
+    0%,100%{ text-shadow:0 0 14px rgba(60,255,142,.55), 0 0 36px rgba(60,255,142,.22); }
+    50%{ text-shadow:0 0 20px rgba(60,255,142,.82), 0 0 48px rgba(60,255,142,.36); }
+  }
+  .hero h1 .line2{
+    opacity:0;
+    animation: fadeUp .7s ease .28s forwards, neonPulse 3.2s ease-in-out 1.2s infinite;
+  }
+  .logo span{ animation:neonPulse 3.2s ease-in-out infinite; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono);
+    font-size:.74rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  .eyebrow .regmark{ color:var(--green); flex-shrink:0; }
+  .eyebrow .ref{ color:var(--border); }
+
+  h1, h2{
+    font-family:var(--display);
+    font-weight:600;
+    line-height:1.0;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  h2{
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,10,13,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--container); margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 24px;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1rem;
+    letter-spacing:-.01em;
+    display:flex; align-items:baseline; gap:6px;
+  }
+  .logo span{ color:var(--green); text-shadow:0 0 10px rgba(60,255,142,.5); }
+  .nav-links{ display:flex; align-items:center; gap:26px; }
+  .nav-links a{
+    font-size:.88rem; font-weight:500; color:var(--ink);
+    opacity:.8; transition:opacity .2s, color .2s;
+    position:relative;
+  }
+  .nav-links a:not(.nav-cta)::after{
+    content:''; position:absolute; left:0; right:100%; bottom:-5px; height:1px;
+    background:var(--pink); transition:right .25s ease;
+  }
+  .nav-links a:not(.nav-cta):hover::after{ right:0; }
+  .nav-links a:not(.nav-cta):hover{ opacity:1; color:var(--pink); }
+  .nav-cta{
+    border:1.5px solid var(--green);
+    color:var(--green) !important;
+    padding:7px 16px;
+    border-radius:3px;
+    font-family:var(--mono);
+    font-size:.78rem !important;
+    opacity:1 !important;
+    transition:background .2s, color .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{ background:var(--green); color:var(--bg) !important; box-shadow:0 0 18px rgba(60,255,142,.45); }
+  .nav-toggle{
+    display:none; flex-direction:column; gap:5px;
+    background:none; border:0; cursor:pointer; padding:6px;
+  }
+  .nav-toggle span{ width:22px; height:1.5px; background:var(--ink); display:block; }
+
+  /* ===== RULER (signature divider) ===== */
+  .ruler{
+    max-width:var(--container); margin:0 auto;
+    padding:0 24px;
+    height:18px;
+    border-top:1px solid var(--border);
+    background-image:repeating-linear-gradient(to right, var(--border) 0, var(--border) 1px, transparent 1px, transparent 40px);
+    background-position:24px 0;
+  }
+
+  /* ===== HERO ===== */
+  .hero{ padding-top:40px; padding-bottom:0; }
+  .hero h1{
+    font-size:clamp(2.6rem, 7.2vw, 4.6rem);
+  }
+  .hero h1 .line1{ display:block; color:var(--ink); }
+  .hero h1 .line2{
+    display:block; color:var(--green);
+  }
+  .hero-sub{
+    max-width:520px;
+    font-size:1.04rem;
+    color:var(--muted);
+    margin:14px 0 22px;
+  }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:34px; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 24px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:.9rem;
+    transition:transform .15s ease, background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
+    border:1.5px solid transparent;
+  }
+  .btn-primary{ background:var(--green); color:#0A0A0D; border-color:var(--green); }
+  .btn-primary:hover{ box-shadow:0 0 22px rgba(60,255,142,.5); transform:translateY(-2px); }
+  .btn-outline{ border-color:var(--pink); color:var(--pink); }
+  .btn-outline:hover{ background:var(--pink); color:#0A0A0D; box-shadow:0 0 22px rgba(255,46,151,.45); transform:translateY(-2px); }
+
+  /* ===== SOBRE ===== */
+  .sobre-grid{
+    display:grid; grid-template-columns:1.5fr 1fr; gap:40px;
+    align-items:start;
+  }
+  .bio-lead{
+    font-family:var(--display); font-weight:600;
+    font-size:clamp(1.25rem, 2.6vw, 1.6rem);
+    color:var(--green);
+    text-shadow:0 0 14px rgba(60,255,142,.32);
+    margin:0 0 12px; line-height:1.2;
+  }
+  .bio{ font-size:1.02rem; color:var(--ink); opacity:.85; max-width:60ch; }
+  .skills{ display:flex; flex-direction:column; }
+  .skills li{
+    font-family:var(--mono);
+    font-size:.85rem;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+    color:var(--ink);
+  }
+  .skills li:first-child{ border-top:1px solid var(--border); }
+  .skills li::after{
+    content:attr(data-index);
+    color:var(--pink);
+    font-size:.76rem;
+  }
+
+  /* ===== PORTFOLIO ===== */
+  .portfolio-intro{ max-width:62ch; color:var(--muted); font-size:1rem; margin-bottom:22px; }
+
+  .filters{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .filter-pill{
+    font-family:var(--mono);
+    font-size:.76rem; text-transform:uppercase; letter-spacing:.03em;
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--ink);
+    padding:8px 14px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .18s, border-color .18s, color .18s, box-shadow .18s;
+  }
+  .filter-pill:hover{ border-color:var(--green); color:var(--green); }
+  .filter-pill.active{ background:var(--pink); border-color:var(--pink); color:#0A0A0D; box-shadow:0 0 16px rgba(255,46,151,.4); }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:16px;
+  }
+  .project-card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:4px;
+    overflow:hidden;
+    opacity:0; transform:translateY(14px);
+    transition:opacity .45s ease, transform .45s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .project-card.in-view{ opacity:1; transform:translateY(0); }
+  .project-card.hidden{ opacity:0 !important; transform:scale(.95) !important; pointer-events:none; }
+  .project-card:hover{ border-color:var(--pink); box-shadow:0 0 26px rgba(255,46,151,.18); }
+  .corner{ position:absolute; width:11px; height:11px; z-index:2; pointer-events:none; transition:border-color .25s ease; }
+  .corner.tl{ top:6px; left:6px; border-top:1.5px solid var(--green); border-left:1.5px solid var(--green); opacity:.8; }
+  .corner.tr{ top:6px; right:6px; border-top:1.5px solid var(--green); border-right:1.5px solid var(--green); opacity:.8; }
+  .project-card:hover .corner{ border-color:var(--pink); }
+  .card-media{ aspect-ratio:4/3; overflow:hidden; background:#101013; position:relative; }
+  .card-media img{ width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+  .project-card:hover .card-media img{ transform:scale(1.04); }
+  .card-body{ padding:13px 15px 15px; }
+  .card-tag{
+    font-family:var(--mono); font-size:.66rem; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--green);
+  }
+  .card-body h3{
+    font-family:var(--display); font-weight:600;
+    font-size:1rem; margin:6px 0 9px; color:var(--ink);
+  }
+  .card-link{
+    font-size:.82rem; font-weight:600; color:var(--ink);
+    display:inline-flex; align-items:center; gap:4px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:2px;
+  }
+  .card-link:hover{ color:var(--pink); border-color:var(--pink); }
+
+  /* ===== CONTATO ===== */
+  .contato{
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .contato-lead{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.6rem, 3.4vw, 2.2rem);
+    color:var(--ink);
+    max-width:640px; margin:0 0 22px;
+    line-height:1.15;
+  }
+  .contato-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  .location{ color:var(--muted); font-size:.88rem; font-family:var(--mono); }
+
+  /* ===== FOOTER ===== */
+  footer{ padding:0 0 24px; }
+  .footer-inner{ max-width:var(--container); margin:0 auto; padding:18px 24px 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  footer p{ color:var(--muted); font-size:.82rem; font-family:var(--mono); margin:0; }
+  footer a{ color:var(--green); font-weight:600; }
+  footer a:hover{ color:var(--pink); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px){
+    section{ padding:40px 20px; }
+    .sobre-grid{ grid-template-columns:1fr; gap:28px; }
+    .nav-links{
+      position:fixed; top:54px; left:0; right:0;
+      flex-direction:column; align-items:flex-start;
+      background:var(--bg);
+      padding:20px;
+      border-bottom:1px solid var(--border);
+      transform:translateY(-130%);
+      transition:transform .25s ease;
+      gap:16px;
+    }
+    .nav-links.open{ transform:translateY(0); }
+    .nav-toggle{ display:flex; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+    .project-card, .card-media img, .btn, .reveal{ transition:none !important; }
+    .project-card, .reveal{ opacity:1; transform:none; }
+    .hero .eyebrow, .hero h1 .line1, .hero h1 .line2, .hero-sub, .hero-actions{ opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="bg-glow" aria-hidden="true"><span class="blob-1"></span><span class="blob-2"></span><span class="blob-3"></span></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">Paulo<span>Freitas</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#contato">Contato</a>
+      <a class="nav-cta" href="https://wa.me/5581998438571?text=Ol%C3%A1%20Paulo!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="top">
+    <span class="eyebrow">
+      <svg class="regmark" width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor"/><line x1="7" y1="0" x2="7" y2="14" stroke="currentColor"/><line x1="0" y1="7" x2="14" y2="7" stroke="currentColor"/></svg>
+      Design · Identidade Visual · Motion · Web
+    </span>
+    <h1><span class="line1">Paulo</span><span class="line2">Freitas</span></h1>
+    <p class="hero-sub">Mais de 12 anos construindo marcas com clareza, consistência e atenção ao detalhe.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn btn-primary">Ver portfólio</a>
+      <a href="https://wa.me/5581998438571?text=Ol%C3%A1%20Paulo!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="btn btn-outline">Falar no WhatsApp</a>
+    </div>
+  </section>
+
+  <div class="ruler" aria-hidden="true"></div>
+
+  <section class="sobre" id="sobre">
+    <span class="eyebrow"><span class="ref">REF. 01</span> Quem faz</span>
+    <h2>Sobre</h2>
+    <div class="sobre-grid reveal">
+      <div class="bio-block">
+        <p class="bio-lead">Transformo ideias em experiências visuais.</p>
+        <p class="bio">Sou Paulo Freitas, designer e produtor audiovisual com mais de 12 anos de experiência em criação de sites, design gráfico, edição de vídeos e identidade visual. Minha missão é desenvolver projetos criativos, modernos e estratégicos que ajudem marcas a crescer e se destacar no mundo digital.</p>
+      </div>
+      <ul class="skills">
+        <li data-index="01">Design Gráfico</li>
+        <li data-index="02">Identidade Visual</li>
+        <li data-index="03">Motion & Vídeo</li>
+        <li data-index="04">Desenvolvimento Web</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ruler" aria-hidden="true"></div>
+
+  <section class="portfolio" id="portfolio">
+    <span class="eyebrow"><span class="ref">REF. 02</span> Trabalho</span>
+    <h2>Portfólio</h2>
+    <p class="portfolio-intro reveal">Dezesseis projetos entre marcas, estudos autorais e experimentos com IA.</p>
+
+    <div class="filters reveal" role="group" aria-label="Filtrar projetos por categoria">
+      <button class="filter-pill active" data-filter="todos">Tudo</button>
+      <button class="filter-pill" data-filter="identidade">Identidade Visual</button>
+      <button class="filter-pill" data-filter="grafico">Design Gráfico</button>
+      <button class="filter-pill" data-filter="motion">Motion</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/2e23b9221188645.Y3JvcCwyNDgwLDE5MzksMCw3ODU.png" alt="Capa João e o pé de Jerimum" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Capa João e o pé de Jerimum</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/221188645/Capa-Joao-e-o-p-de-Jerimum" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/c2e3da184902201.Y3JvcCwxMDgwLDg0NCwwLDY3Ng.png" alt="Oferta no supermercado" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Oferta no supermercado</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/184902201/Oferta-no-supermercado" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/ce76af180954615.Y3JvcCwxMDgwLDg0NCwwLDY5.png" alt="Vem com a ton*" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Vem com a ton*</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/180954615/Vem-com-a-ton" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/f195db178159981.Y3JvcCwxOTk5LDE1NjQsMCwyMTc.png" alt="Nike Air (estudo)" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Nike Air (estudo)</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/178159981/Nike-Air-(estudo)" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="motion">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/0ff414166813447.Y3JvcCwxMDI0LDgwMCwwLDM2Nw.png" alt="Visões do futuro: sci-fi e fantasia geradas por IA" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Motion</span>
+          <h3>Visões do Futuro (IA)</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/166813447/Visoes-do-futuro-sci-fi-e-fantasia-geradas-por-IA" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/58ecd3144311693.Y3JvcCwzOTk5LDMxMjgsMCw0MzU.png" alt="BOI GRILL (estudo)" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Boi Grill (estudo)</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/144311693/BOI-GRILL-(estudo)" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/10b4d2144160045.Y3JvcCwzOTk5LDMxMjgsMCw0MzU.png" alt="Mestre Pizzaria (estudo)" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Mestre Pizzaria (estudo)</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/144160045/Mestre-Pizzaria-(estudo)" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/b5f977144157383.Y3JvcCwxMDgwLDg0NCwwLDUzNw.png" alt="Post Fitness - SmartGym (estudo)" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Post Fitness · SmartGym</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/144157383/Post-FItness-SmartGym-(estudo)" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="identidade">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/9ddedd137306761.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Lampião Burguer" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Identidade Visual</span>
+          <h3>Lampião Burguer</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/137306761/LAMPIAO-BURGUER" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="identidade">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/dfa127127040923.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Fran Mix / Identidade Visual" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Identidade Visual</span>
+          <h3>Fran Mix</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/127040923/Fran-Mix-Identidade-Visual" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/d9a2e1123732799.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Eu sou o mais honrado" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Eu Sou o Mais Honrado</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/123732799/Eu-sou-o-mais-honrado" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="grafico">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/234f65123717115.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Lanterna dos Afogados" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Design Gráfico</span>
+          <h3>Lanterna dos Afogados</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/123717115/Lanterna-dos-Afogados" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="motion">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/0842dc122531223.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Nordic Axe / Motion" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Motion</span>
+          <h3>Nordic Axe</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/122531223/Nordic-Axe-Motion" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="motion">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/4e48c8122246237.Y3JvcCwxMzgwLDEwODAsMzY1LDA.png" alt="Beggin / Motion" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Motion</span>
+          <h3>Beggin</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/122246237/Beggin-Motion" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="motion">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/efc20d122168347.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Love Love / Motion" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Motion</span>
+          <h3>Love Love</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/122168347/Love-LoveMotion" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="identidade">
+        <div class="card-media">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/f4793d110544783.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg" alt="Alcance Cursos / Identidade Visual" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Identidade Visual</span>
+          <h3>Alcance Cursos</h3>
+          <a class="card-link" href="https://www.behance.net/gallery/110544783/ALCANCE-CURSOS-IDENTIDADE-VISUAL" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="ruler" aria-hidden="true"></div>
+
+  <section class="contato" id="contato">
+    <span class="eyebrow"><span class="ref">REF. 03</span> Vamos conversar</span>
+    <h2>Contato</h2>
+    <p class="contato-lead reveal">Tem um projeto em mente? Vamos conversar.</p>
+    <div class="contato-actions reveal">
+      <a class="btn btn-primary" href="https://wa.me/5581998438571?text=Ol%C3%A1%20Paulo!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp · (81) 99843-8571</a>
+      <a class="btn btn-outline" href="mailto:paulo.xfsffreitas@gmail.com">Email · paulo.xfsffreitas@gmail.com</a>
+    </div>
+    <p class="location reveal">Caruaru, Pernambuco — atendimento remoto para todo o Brasil</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <p>Paulo Freitas © 2026</p>
+    <p><a href="https://www.behance.net/paulofelipe3" target="_blank" rel="noopener">Behance ↗</a></p>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress(){
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive:true });
+  updateProgress();
+
+  // Mobile nav toggle
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+
+  // Portfolio filtering (com fade suave)
+  var pills = document.querySelectorAll('.filter-pill');
+  var cards = document.querySelectorAll('.project-card');
+  function setCardVisibility(card, show){
+    if (show) {
+      card.style.display = '';
+      requestAnimationFrame(function(){ card.classList.remove('hidden'); });
+    } else {
+      card.classList.add('hidden');
+      window.setTimeout(function(){
+        if (card.classList.contains('hidden')) card.style.display = 'none';
+      }, 320);
+    }
+  }
+  pills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      pills.forEach(function(p){ p.classList.remove('active'); });
+      pill.classList.add('active');
+      var f = pill.dataset.filter;
+      cards.forEach(function(card){
+        var show = (f === 'todos' || card.dataset.cat === f);
+        setCardVisibility(card, show);
+      });
+    });
+  });
+
+  // Scroll reveal (cartões + blocos de conteúdo)
+  var revealEls = document.querySelectorAll('.project-card, .reveal');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ observer.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+</script>
+</body>
+</html>
