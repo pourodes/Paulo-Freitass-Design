@@ -193,8 +193,8 @@ section{border-bottom:var(--border)}
 }
 .work[hidden]{display:none}
 .work .thumb{aspect-ratio:4/3;overflow:hidden;border-bottom:var(--border);background:var(--gray3)}
-.work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-.work:hover .thumb img{transform:scale(1.05)}
+.work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease,filter .35s ease}
+.work:hover .thumb img,.work:focus-visible .thumb img{transform:scale(1.05);filter:grayscale(0) contrast(1)}
 .work .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
 .work .cat{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gray)}
 .work h3{font-size:1.18rem;letter-spacing:.02em}
